@@ -95,17 +95,53 @@ function App() {
     window.location.href = `tel:${phoneNumber.replace(/\s/g, '')}`
   }
 
+  const smoothScrollTo = (targetPosition: number, duration: number = 1500): void => {
+    const startPosition = window.pageYOffset
+    const distance = targetPosition - startPosition
+    let startTime: number | null = null
+
+    const easeInOutCubic = (t: number): number => {
+      return t < 0.5
+        ? 4 * t * t * t
+        : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1
+    }
+
+    const animation = (currentTime: number) => {
+      if (startTime === null) startTime = currentTime
+      const timeElapsed = currentTime - startTime
+      const progress = Math.min(timeElapsed / duration, 1)
+      const ease = easeInOutCubic(progress)
+
+      window.scrollTo(0, startPosition + distance * ease)
+
+      if (progress < 1) {
+        requestAnimationFrame(animation)
+      }
+    }
+
+    requestAnimationFrame(animation)
+  }
+
   const scrollToCategory = (categoryKey: string): void => {
     const element = document.getElementById(categoryKey)
     if (element) {
       const yOffset = -100
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: 'smooth' })
+      const targetPosition = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      smoothScrollTo(targetPosition)
     }
   }
 
   const scrollToTop = (): void => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    smoothScrollTo(0)
+  }
+
+  const scrollToSection = (sectionId: string): void => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      const headerOffset = 80
+      const targetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset
+      smoothScrollTo(targetPosition)
+    }
   }
 
   if (loading) {
@@ -125,6 +161,26 @@ function App() {
 
   return (
     <div className="app">
+      {/* Header Navigation */}
+      <header className="header-nav">
+        <div className="header-content">
+          <div className="header-logo">
+            <img src="/oro-logo.png" alt="ORO Pizza" className="header-logo-img" />
+          </div>
+          <nav className="header-links">
+            <button className="header-link" onClick={() => scrollToSection('delivery-info')}>
+              Liefergebiete
+            </button>
+            <button className="header-link" onClick={() => scrollToSection('pickup-bonus')}>
+              Selbstabholer-Bonus
+            </button>
+            <button className="header-link" onClick={() => scrollToSection('contact')}>
+              Kontakt & Öffnungszeiten
+            </button>
+          </nav>
+        </div>
+      </header>
+
       {/* Fixed Call Button */}
       <button className="call-button" onClick={handleCall} aria-label="Jetzt anrufen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -234,7 +290,7 @@ function App() {
       </main>
 
       {/* Delivery Information */}
-      <section className="delivery-info">
+      <section id="delivery-info" className="delivery-info">
         <div className="delivery-container">
           <h2 className="delivery-title">Liefergebiete & Mindestbestellwerte</h2>
 
@@ -275,9 +331,9 @@ function App() {
             </div>
           </div>
 
-          <div className="pickup-bonus">
+          <div id="pickup-bonus" className="pickup-bonus">
             <h3 className="bonus-title">Selbstabholer-Bonus</h3>
-            <p className="bonus-text">Bei jeder Pizza oder Burger einen Stempel sammeln.</p>
+            <p className="bonus-text">Bei jeder Bestellung einen Stempel sammeln.</p>
             <p className="bonus-text">Und sichere dir zwischendurch tolle Rabatte!*</p>
             <p className="bonus-note">*Nur für Selbstabholer</p>
           </div>
@@ -285,7 +341,7 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="footer">
+      <footer id="contact" className="footer">
         <div className="footer-content">
           <div className="footer-logo">
             <img src="/oro-logo.png" alt="ORO Pizza Logo" className="footer-logo-img" />
