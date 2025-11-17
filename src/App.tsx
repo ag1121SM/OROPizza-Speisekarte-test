@@ -64,6 +64,16 @@ function App() {
           const rect = element.getBoundingClientRect()
           if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
             setActiveCategory(key)
+
+            // Scroll the active category button into view
+            const navButton = document.querySelector(`.category-nav-button[data-category="${key}"]`)
+            if (navButton) {
+              navButton.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+              })
+            }
             break
           }
         }
@@ -159,6 +169,7 @@ function App() {
             {sortedCategories.map(([categoryKey, category]) => (
               <button
                 key={categoryKey}
+                data-category={categoryKey}
                 className={`category-nav-button ${activeCategory === categoryKey ? 'active' : ''}`}
                 onClick={() => scrollToCategory(categoryKey)}
               >
