@@ -225,6 +225,13 @@ body {
   margin-bottom: var(--spacing-md);
 }
 
+.hero-logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
 .logo-text {
   display: flex;
   flex-direction: column;
@@ -857,8 +864,17 @@ body {
 
 .footer-logo {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: center;
   gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.footer-logo-img {
+  max-width: 150px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
 
 .footer-logo .logo-oro {
@@ -1084,6 +1100,10 @@ body {
 
   .logo-text {
     align-items: center;
+  }
+
+  .hero-logo {
+    max-width: 200px;
   }
 
   .cta-button {

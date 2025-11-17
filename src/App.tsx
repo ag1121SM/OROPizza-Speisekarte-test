@@ -143,10 +143,7 @@ function App() {
       <header className="hero">
         <div className="hero-content">
           <div className="logo-container">
-            <div className="logo-text">
-              <span className="logo-oro">ORO</span>
-              <span className="logo-pizza">Pizza</span>
-            </div>
+            <img src="/oro-logo.png" alt="ORO Pizza Logo" className="hero-logo" />
           </div>
           <p className="tagline">Authentische italienische Pizza</p>
           <div className="call-to-action">
@@ -291,8 +288,7 @@ function App() {
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-logo">
-            <span className="logo-oro">ORO</span>
-            <span className="logo-pizza">Pizza</span>
+            <img src="/oro-logo.png" alt="ORO Pizza Logo" className="footer-logo-img" />
           </div>
 
           <div className="footer-grid">
