@@ -1,0 +1,299 @@
+
+import { useState, useEffect } from 'react'
+import './App.css'
+
+interface Size {
+  name: string
+  price: number
+}
+
+interface MenuItem {
+  number?: string
+  name: string
+  description?: string
+  note?: string
+  price?: number
+  sizes?: Size[]
+  isAvailable: boolean
+  isAlcoholic?: boolean
+}
+
+interface Category {
+  title: string
+  displayOrder: number
+  isActive: boolean
+  description?: string
+  note?: string
+  items: MenuItem[]
+}
+
+interface MenuData {
+  [key: string]: Category
+}
+
+function App() {
+  const [menuData, setMenuData] = useState<MenuData | null>(null)
+  const [loading, setLoading] = useState<boolean>(true)
+  const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const phoneNumber = '04522 7895784'
+
+  useEffect(() => {
+    fetch('/menu-data.json')
+      .then(response => response.json())
+      .then(data => {
+        setMenuData(data.menuData)
+        setLoading(false)
+      })
+      .catch(error => {
+        console.error('Fehler beim Laden der Speisekarte:', error)
+        setLoading(false)
+      })
+  }, [])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!menuData) return
+
+      const categories = Object.entries(menuData)
+        .filter(([, category]) => category.isActive)
+        .sort((a, b) => (a[1].displayOrder || 0) - (b[1].displayOrder || 0))
+
+      for (const [key] of categories) {
+        const element = document.getElementById(key)
+        if (element) {
+          const rect = element.getBoundingClientRect()
+          if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+            setActiveCategory(key)
+            break
+          }
+        }
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [menuData])
+
+  const formatPrice = (price: number): string => {
+    return new Intl.NumberFormat('de-DE', {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(price)
+  }
+
+  const handleCall = (): void => {
+    window.location.href = `tel:${phoneNumber.replace(/\s/g, '')}`
+  }
+
+  const scrollToCategory = (categoryKey: string): void => {
+    const element = document.getElementById(categoryKey)
+    if (element) {
+      const yOffset = -100
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+      window.scrollTo({ top: y, behavior: 'smooth' })
+    }
+  }
+
+  const scrollToTop = (): void => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  if (loading) {
+    return (
+      <div className="loading">
+        <div className="spinner"></div>
+        <p>Speisekarte wird geladen...</p>
+      </div>
+    )
+  }
+
+  const sortedCategories = menuData
+    ? Object.entries(menuData)
+        .filter(([, category]) => category.isActive)
+        .sort((a, b) => (a[1].displayOrder || 0) - (b[1].displayOrder || 0))
+    : []
+
+  return (
+    <div className="app">
+      {/* Fixed Call Button */}
+      <button className="call-button" onClick={handleCall} aria-label="Jetzt anrufen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </button>
+
+      {/* Scroll to Top Button */}
+      <button className="scroll-top-button" onClick={scrollToTop} aria-label="Nach oben scrollen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M18 15l-6-6-6 6"/>
+        </svg>
+      </button>
+
+      {/* Hero Section */}
+      <header className="hero">
+        <div className="hero-content">
+          <div className="logo-container">
+            <div className="logo-text">
+              <span className="logo-oro">ORO</span>
+              <span className="logo-pizza">Pizza</span>
+            </div>
+          </div>
+          <p className="tagline">Authentische italienische Pizza</p>
+          <div className="call-to-action">
+            <button className="cta-button" onClick={handleCall}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              {phoneNumber}
+            </button>
+            <p className="order-hint">Telefonisch bestellen</p>
+          </div>
+        </div>
+      </header>
+
+      {/* Category Navigation */}
+      <nav className="category-nav">
+        <div className="category-nav-content">
+          <h3 className="category-nav-title">Kategorien</h3>
+          <div className="category-nav-list">
+            {sortedCategories.map(([categoryKey, category]) => (
+              <button
+                key={categoryKey}
+                className={`category-nav-button ${activeCategory === categoryKey ? 'active' : ''}`}
+                onClick={() => scrollToCategory(categoryKey)}
+              >
+                {category.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Menu Section */}
+      <main className="menu-container">
+        {sortedCategories.map(([categoryKey, category]) => (
+          <section key={categoryKey} className="menu-category" id={categoryKey}>
+            <div className="category-header">
+              <h2 className="category-title">{category.title}</h2>
+              {category.description && (
+                <p className="category-description">{category.description}</p>
+              )}
+              {category.note && (
+                <p className="category-note">{category.note}</p>
+              )}
+            </div>
+
+            <div className="menu-items">
+              {category.items.filter(item => item.isAvailable).map((item, index) => (
+                <article key={index} className="menu-item">
+                  <div className="item-header">
+                    <div className="item-title-row">
+                      {item.number && <span className="item-number">#{item.number}</span>}
+                      <h3 className="item-name">{item.name}</h3>
+                    </div>
+                    {item.isAlcoholic && (
+                      <span className="alcohol-badge">18+</span>
+                    )}
+                  </div>
+
+                  {item.description && (
+                    <p className="item-description">{item.description}</p>
+                  )}
+
+                  {item.note && (
+                    <p className="item-note">{item.note}</p>
+                  )}
+
+                  <div className="item-pricing">
+                    {item.sizes && item.sizes.length > 0 ? (
+                      <div className="sizes-list">
+                        {item.sizes.map((size, sizeIndex) => (
+                          <div key={sizeIndex} className="size-option">
+                            <span className="size-name">{size.name}</span>
+                            <span className="size-price">{formatPrice(size.price)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      item.price && <span className="item-price">{formatPrice(item.price)}</span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </main>
+
+      {/* Delivery Information */}
+      <section className="delivery-info">
+        <div className="delivery-container">
+          <h2 className="delivery-title">Liefergebiete & Mindestbestellwerte</h2>
+
+          <div className="delivery-grid">
+            <div className="delivery-zone free">
+              <div className="zone-badge">Kostenlos</div>
+              <p className="zone-areas">24306 Plön</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">10€</div>
+              <p className="zone-areas">24306 Bösdorf, Rathjesdorf, Sandkaten, Theresienhof, Stadtheide, Kleinmeinsdorf, Lebrade, Rixdorf, Wittmoldt | 24326 Acheberg, Dersau</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">15€</div>
+              <p className="zone-areas">23714 Malente</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">20€</div>
+              <p className="zone-areas">24329 Dannau</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">30€</div>
+              <p className="zone-areas">23701 Eutin, 23715 Bosau, 24211 Honigsee, 24238 Lammershagen, 24321 Behrensdorf</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">35€</div>
+              <p className="zone-areas">24601 Belau</p>
+            </div>
+
+            <div className="delivery-zone">
+              <div className="zone-badge">40€</div>
+              <p className="zone-areas">24638 Schmalensee</p>
+            </div>
+          </div>
+
+          <div className="pickup-bonus">
+            <h3 className="bonus-title">Selbstabholer-Bonus</h3>
+            <p className="bonus-text">Bei jeder Pizza oder Burger einen Stempel sammeln.</p>
+            <p className="bonus-text">Und sichere dir zwischendurch tolle Rabatte!*</p>
+            <p className="bonus-note">*Nur für Selbstabholer</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">
+            <span className="logo-oro">ORO</span>
+            <span className="logo-pizza">Pizza</span>
+          </div>
+          <button className="footer-phone" onClick={handleCall}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            {phoneNumber}
+          </button>
+          <p className="footer-text">© 2024 ORO Pizza. Alle Rechte vorbehalten.</p>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export default App

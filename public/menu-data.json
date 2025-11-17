@@ -1,0 +1,889 @@
+{
+  "menuData": {
+    "oro": {
+      "title": "ORO Klassiker",
+      "displayOrder": 10,
+      "isActive": true,
+      "items": [
+        {
+          "number": "1",
+          "name": "ORO Burger",
+          "description": "Zwei Rindfleisch-Patties, Käse, Gurken, Tomaten, Eisbergsalat, Rucola, Zwiebeln, Bacon und hausgemachte Burgersauce",
+          "price": 15.90,
+          "note": "Serviert mit Pommes frites",
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "2",
+          "name": "ORO Pizza",
+          "description": "Hackfleisch, Salami, Zwiebeln und Bacon",
+          "isAvailable": true,
+          "displayOrder": 20,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "3",
+          "name": "ORO Pasta",
+          "description": "Garnelen mit frischem Knoblauch, Zwiebeln, Blattspinat und Käse",
+          "price": 11.90,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "4",
+          "name": "ORO Pizzabrötchen",
+          "description": "Hähnchenfleisch mit Zwiebeln",
+          "price": 7.90,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "5",
+          "name": "ORO Calzone",
+          "description": "Hähnchen, Champignons, Hackfleisch, Peperoni, Käse und Tomatensauce",
+          "price": 10.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        {
+          "number": "6",
+          "name": "ORO Croque",
+          "description": "Hähnchenfleisch, Zwiebeln und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 60
+        },
+        {
+          "number": "7",
+          "name": "ORO Wrap",
+          "description": "Hähnchen mit Paprika",
+          "price": 6.90,
+          "isAvailable": true,
+          "displayOrder": 70
+        },
+        {
+          "number": "8",
+          "name": "ORO Teigtasche",
+          "description": "Hähnchen mit Champignons, Zwiebeln und Sauce hollandaise",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 80
+        },
+        {
+          "number": "9",
+          "name": "ORO Salat",
+          "description": "Hähnchen mit Champignons und Rucola",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 90
+        },
+        {
+          "number": "10",
+          "name": "ORO Crunchy",
+          "description": "Tomaten, Remoulade und Eisbergsalat",
+          "price": 5.90,
+          "isAvailable": true,
+          "displayOrder": 100
+        }
+      ]
+    },
+    "pizza": {
+      "title": "Beliebte Pizzen",
+      "displayOrder": 20,
+      "isActive": true,
+      "items": [
+        {
+          "number": "11",
+          "name": "Margherita",
+          "description": "",
+          "isAvailable": true,
+          "displayOrder": 10,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 7.90 },
+            { "name": "Large (Ø 36 cm)", "price": 10.90 },
+            { "name": "Party (60 x 40 cm)", "price": 21.90 }
+          ]
+        },
+        {
+          "number": "12",
+          "name": "Salami",
+          "description": "",
+          "isAvailable": true,
+          "displayOrder": 20,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 8.90 },
+            { "name": "Large (Ø 36 cm)", "price": 12.90 },
+            { "name": "Party (60 x 40 cm)", "price": 26.90 }
+          ]
+        },
+        {
+          "number": "13",
+          "name": "Pizza Holland",
+          "description": "Schinken mit Broccoli und Sauce hollandaise",
+          "isAvailable": true,
+          "displayOrder": 30,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 42.90 }
+          ]
+        },
+        {
+          "number": "14",
+          "name": "Pizza Milano",
+          "description": "Broccoli, Hähnchenbrust-streifen, Zwiebeln, Sauce hollandaise und Kirschtomaten",
+          "isAvailable": true,
+          "displayOrder": 40,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "15",
+          "name": "Pizza Deluxe",
+          "description": "Dönerfleisch mit Broccoli, Kirschtomaten, Zwiebeln und Sauce hollandaise",
+          "isAvailable": true,
+          "displayOrder": 50,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "16",
+          "name": "Pizza Tonno",
+          "description": "Thunfisch mit roten Zwiebeln",
+          "isAvailable": true,
+          "displayOrder": 60,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 9.90 },
+            { "name": "Large (Ø 36 cm)", "price": 15.90 },
+            { "name": "Party (60 x 40 cm)", "price": 33.90 }
+          ]
+        },
+        {
+          "number": "17",
+          "name": "Pizza Hawai",
+          "description": "Schinken mit Ananas",
+          "isAvailable": true,
+          "displayOrder": 70,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 9.90 },
+            { "name": "Large (Ø 36 cm)", "price": 14.90 },
+            { "name": "Party (60 x 40 cm)", "price": 32.90 }
+          ]
+        },
+        {
+          "number": "18",
+          "name": "Pizza Lux",
+          "description": "Dönerfleisch mit Zwiebeln, Hirtenkäse und Jalapeños",
+          "isAvailable": true,
+          "displayOrder": 80,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "19",
+          "name": "Pizza Sucuk",
+          "description": "Sucuk mit Zwiebeln, Paprika und Weißkäse",
+          "isAvailable": true,
+          "displayOrder": 90,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "20",
+          "name": "Pizza Vegetarisch",
+          "description": "Champignons, Broccoli, Mais, bunte Paprika, Kirschtomaten und Oliven",
+          "isAvailable": true,
+          "displayOrder": 100,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 11.90 },
+            { "name": "Large (Ø 36 cm)", "price": 17.90 },
+            { "name": "Party (60 x 40 cm)", "price": 45.90 }
+          ]
+        },
+        {
+          "number": "21",
+          "name": "Kosovo",
+          "description": "Sauce hollandaise, Hähnchen, Mais, Jalapeños",
+          "isAvailable": true,
+          "displayOrder": 110,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "22",
+          "name": "Diavolo",
+          "description": "Salami, Zwiebeln, Paprika, Jalapeños",
+          "isAvailable": true,
+          "displayOrder": 120,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "23",
+          "name": "Rana",
+          "description": "Salami, Schinken, Zwiebeln, Paprika",
+          "isAvailable": true,
+          "displayOrder": 130,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "24",
+          "name": "Primavera",
+          "description": "Serrano-Schinken, Rucola, Parmesan",
+          "isAvailable": true,
+          "displayOrder": 140,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "25",
+          "name": "Rucola",
+          "description": "Rucola, Mozzarella, Kirschtomaten und Parmesan",
+          "isAvailable": true,
+          "displayOrder": 150,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 43.90 }
+          ]
+        },
+        {
+          "number": "26",
+          "name": "Primo",
+          "description": "Hackfleisch, Kirschtomaten, Zwiebeln, Chili-Cheese-Sauce",
+          "isAvailable": true,
+          "displayOrder": 160,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "27",
+          "name": "Eutin",
+          "description": "Salami, Schinken, Paprika, Peperoni",
+          "isAvailable": true,
+          "displayOrder": 170,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "28",
+          "name": "Napoli",
+          "description": "BBQ-Sauce, Sucuk, Hackfleisch, Jalapeños",
+          "isAvailable": true,
+          "displayOrder": 180,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 10.90 },
+            { "name": "Large (Ø 36 cm)", "price": 16.90 },
+            { "name": "Party (60 x 40 cm)", "price": 44.90 }
+          ]
+        },
+        {
+          "number": "29",
+          "name": "Apollo",
+          "description": "Hähnchenbrust, Ananas, Curry-Sauce",
+          "isAvailable": true,
+          "displayOrder": 190,
+          "sizes": [
+            { "name": "Medium (Ø 26 cm)", "price": 9.90 },
+            { "name": "Large (Ø 36 cm)", "price": 15.90 },
+            { "name": "Party (60 x 40 cm)", "price": 36.90 }
+          ]
+        }
+      ]
+    },
+    "pizzabroetchen": {
+      "title": "Pizzabrötchen",
+      "note": "Mit 1x Soße nach Wahl",
+      "displayOrder": 30,
+      "isActive": true,
+      "items": [
+        {
+          "number": "30",
+          "name": "Pizzabrötchen",
+          "description": "6 Stück",
+          "price": 3.50,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "31",
+          "name": "Pizzabrötchen",
+          "description": "8 Stück mit Käse",
+          "price": 5.90,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        {
+          "number": "32",
+          "name": "Pizzabrötchen",
+          "description": "8 Stück mit 1 Belag",
+          "price": 6.90,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "33",
+          "name": "Pizzabrötchen",
+          "description": "8 Stück mit 2 Belägen",
+          "price": 7.90,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "34",
+          "name": "Pizzabrötchen",
+          "description": "8 Stück mit 3 Belägen",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        }
+      ]
+    },
+    "pasta": {
+      "title": "Pasta",
+      "note": "Mit Pizzabrötchen. Wahlweise mit: Penne (P) oder Spaghetti (S)",
+      "displayOrder": 40,
+      "isActive": true,
+      "items": [
+        {
+          "number": "35",
+          "name": "Pasta Carbonara",
+          "description": "Ei, Sahnesoße und Schinken",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "36",
+          "name": "Pasta Hähnchen",
+          "description": "Champignons, Hähnchen, Kirschtomaten, Sahnesauce und Käse",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        {
+          "number": "37",
+          "name": "Pasta Bolognese",
+          "description": "Rinderhack, rote Sauce und Parmesan",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "38",
+          "name": "Pasta Chicken-Chips",
+          "description": "Crossies, Champignons, Sahnesauce und Käse",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "39",
+          "name": "Pasta Perno",
+          "description": "Schinken, Champignons, Sahnesauce und Käse",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        {
+          "number": "40",
+          "name": "Pasta Döner",
+          "description": "Dönerfleisch, Zwiebeln, Paprika, Käse und Sahnesauce",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 60
+        }
+      ]
+    },
+    "teigtaschen": {
+      "title": "Teigtaschen",
+      "note": "Alle mit hollandaise gefüllt und 1x Dip extra",
+      "displayOrder": 50,
+      "isActive": true,
+      "items": [
+        {
+          "number": "41",
+          "name": "Schinken",
+          "description": "Schinken, Salami und Champignons",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "42",
+          "name": "Salami",
+          "description": "Salami, Zwiebel und Paprika",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 20
+        }
+      ]
+    },
+    "gratin": {
+      "title": "Gratin",
+      "note": "Mit Kartoffeln und Brötchen",
+      "displayOrder": 60,
+      "isActive": true,
+      "items": [
+        { "number": "43", "name": "Hähnchen Gratin", "description": "Hähnchen, Champignons, Sauce hollandaise, Sahnesauce und Käse", "price": 9.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "44", "name": "Pollo Gratin", "description": "Broccoli, Hähnchen, Kirschtomaten, Sauce hollandaise, Sahnesauce und Käse", "price": 9.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "45", "name": "Broccoli Gratin", "description": "Broccoli, Sauce hollandaise, Sahnesauce und Käse", "price": 8.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "46", "name": "Spinat Gratin", "description": "Spinat, Sauce hollandaise, Sahnesauce und Käse", "price": 8.90, "isAvailable": true, "displayOrder": 40 }
+      ]
+    },
+    "sauces": {
+      "title": "Saucen",
+      "displayOrder": 70,
+      "isActive": true,
+      "items": [
+        { "number": "47", "name": "Aioli-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 10 },
+        { "number": "48", "name": "American-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 20 },
+        { "number": "49", "name": "BBQ-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 30 },
+        { "number": "50", "name": "Knoblauch-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 40 },
+        { "number": "51", "name": "Remoulade", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 50 },
+        { "number": "52", "name": "Sauce Hollandaise", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 60 },
+        { "number": "53", "name": "Tzatziki", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 70 },
+        { "number": "54", "name": "Chili-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 80 },
+        { "number": "55", "name": "Curry-Sauce", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 90 },
+        { "number": "56", "name": "Essig-Öl", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 100 },
+        { "number": "57", "name": "Joghurt-Dressing", "description": "", "price": 1.30, "isAvailable": true, "displayOrder": 110 },
+        { "number": "58", "name": "Ketchup", "description": "", "price": 0.50, "isAvailable": true, "displayOrder": 120 },
+        { "number": "59", "name": "Mayonnaise", "description": "", "price": 0.50, "isAvailable": true, "displayOrder": 130 }
+      ]
+    },
+    "calzone": {
+      "title": "Calzone",
+      "note": "Alle werden mit Tomatensauce und Käse Überbacken",
+      "displayOrder": 80,
+      "isActive": true,
+      "items": [
+        { "number": "60", "name": "Tonno", "description": "Thunfisch, Champignons, Zwiebeln, Spinat und Sauce hollandaise", "price": 10.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "61", "name": "Kebap", "description": "Dönerfleisch mit roten Zwiebeln, Weißkäse und Sauce hollandaise", "price": 10.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "62", "name": "Plön", "description": "Salami, Schinken, Champignons und Paprika", "price": 10.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "63", "name": "Hack", "description": "Schinken, Hackfleisch und Zwiebeln", "price": 10.90, "isAvailable": true, "displayOrder": 40 },
+        { "number": "64", "name": "Gyros", "description": "Gyros, Zwiebeln und Weißkäse", "price": 10.90, "isAvailable": true, "displayOrder": 50 }
+      ]
+    },
+    "snacks": {
+      "title": "Snacks",
+      "displayOrder": 90,
+      "isActive": true,
+      "items": [
+        { "number": "65", "name": "Currywurst", "description": "mit Pommes frites", "price": 6.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "66", "name": "Crunchy", "description": "Tomaten, Mayonnaise und Eisbergsalat", "price": 4.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "67", "name": "Bratkartoffeln", "description": "Speck und gebratene Zwiebeln", "price": 3.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "68", "name": "Wedges", "description": "", "price": 2.90, "isAvailable": true, "displayOrder": 40 },
+        { "number": "69", "name": "Pommes frites", "description": "", "price": 2.90, "isAvailable": true, "displayOrder": 50 },
+        { "number": "70", "name": "Bauerfrühstück", "description": "Mit Speck", "price": 9.90, "isAvailable": true, "displayOrder": 60 },
+        { "number": "71", "name": "Süßkartoffel", "description": "", "price": 5.50, "isAvailable": true, "displayOrder": 70 }
+      ]
+    },
+    "burger": {
+      "title": "Burger",
+      "note": "Serviert mit Pommes frites",
+      "displayOrder": 100,
+      "isActive": true,
+      "items": [
+        { "number": "72", "name": "Hamburger", "description": "Tomaten, Gurken, Eisbergsalat und Burgersauce", "price": 10.50, "isAvailable": true, "displayOrder": 10 },
+        { "number": "73", "name": "Cheeseburger", "description": "Tomaten, Gurken, Eisbergsalat, Burgersauce und Käse", "price": 10.50, "isAvailable": true, "displayOrder": 20 },
+        { "number": "74", "name": "Feuerburger", "description": "Salsasauce, Jalapeños, Gurken, Tomaten und Eisbergsalat", "price": 10.50, "isAvailable": true, "displayOrder": 30 },
+        { "number": "75", "name": "Big Burger", "description": "Doppeltes Rindfleisch, Gurken, Tomaten, Eisbergsalat, Burgersauce und Käse", "price": 12.50, "isAvailable": true, "displayOrder": 40 },
+        { "number": "76", "name": "BBQ-Burger", "description": "BBQ-Sauce, Bacon, Tomaten und Eisbergsalat", "price": 10.50, "isAvailable": true, "displayOrder": 50 },
+        { "number": "77", "name": "Chicken Burger", "description": "Hähnchenbrustfilet, Sauce Hollandaise, Tomaten, Zwiebeln und Eisbergsalat", "price": 10.50, "isAvailable": true, "displayOrder": 60 },
+        { "number": "78", "name": "Crossies Burger", "description": "Tomaten, Gurken, Chicken Crossies, Burgersauce und Eisbergsalat", "price": 10.50, "isAvailable": true, "displayOrder": 70 }
+      ]
+    },
+    "croques": {
+      "title": "Croques",
+      "note": "Alle Croques werden mit Eisbergsalat und 1x Sauce nach Wahl serviert",
+      "displayOrder": 110,
+      "isActive": true,
+      "items": [
+        {
+          "number": "79",
+          "name": "Croque Salami",
+          "description": "Salami, Zwiebeln und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "80",
+          "name": "Croque Schinken",
+          "description": "Schinken, Zwiebeln und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        {
+          "number": "81",
+          "name": "Croque Döner",
+          "description": "Dönerfleisch, Zwiebeln und Käse (Feta & Gouda)",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "82",
+          "name": "Croque Hawaii",
+          "description": "Schinken, Ananas und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "83",
+          "name": "Croque Sucuk",
+          "description": "Sucuk, Zwiebeln, Paprika und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        {
+          "number": "84",
+          "name": "Croque Hackfleisch",
+          "description": "Hackfleisch, Zwiebeln und Käse",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 60
+        },
+        {
+          "number": "85",
+          "name": "Croque Thunfisch",
+          "description": "Thunfisch und Zwiebeln",
+          "price": 8.90,
+          "isAvailable": true,
+          "displayOrder": 70
+        }
+      ]
+    },
+    "salate": {
+      "title": "Salate",
+      "note": "Mit 1x Dressing nach Wahl, dazu Brötchen. Bei allen Salaten: Eisbergsalat, Kirschtomaten, Gurken, Peperoni, Oliven, Mais und Zwiebel",
+      "displayOrder": 120,
+      "isActive": true,
+      "items": [
+        {
+          "number": "86",
+          "name": "Gemischter Salat",
+          "description": "",
+          "price": 6.40,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "87",
+          "name": "Waldsalat",
+          "description": "Hähnchenbrustfilet und Champignons",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        {
+          "number": "88",
+          "name": "Caesar Salat",
+          "description": "Thunfisch und Ei",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "89",
+          "name": "Mozzarella Salat",
+          "description": "Käse, Weißkäse, Mozzarella und Ei",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "90",
+          "name": "Falafel Salat",
+          "description": "Falafel, Fetakäse und rote Zwiebeln",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        {
+          "number": "91",
+          "name": "Chicken Salat",
+          "description": "Chicken Crossies",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 60
+        },
+        {
+          "number": "92",
+          "name": "Miami Salat",
+          "description": "Schinken und Ananas",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 70
+        },
+        {
+          "number": "93",
+          "name": "Hirten Salat",
+          "description": "Weißkäse, Peperoni, Oliven und Mozzarella",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 80
+        }
+      ]
+    },
+    "schnitzel": {
+      "title": "Schnitzelgerichte",
+      "note": "Mit Pommes und 1x Salatbeilage",
+      "displayOrder": 130,
+      "isActive": true,
+      "items": [
+        { "number": "117", "name": "Paniertes Schnitzel", "description": "", "price": 10.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "118", "name": "Jägerschnitzel", "description": "Dunkle Sauce und Champignons", "price": 13.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "119", "name": "Sahne-Schnitzel", "description": "Champignons und Sahnesauce", "price": 13.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "120", "name": "Zigeuner-Schnitzel", "description": "Champignons, Paprika, Zwiebeln und rote Sauce", "price": 13.90, "isAvailable": true, "displayOrder": 40 },
+        { "number": "121", "name": "Broccoli-Schnitzel", "description": "Schinken, Sahnesauce und Broccoli – mit Käse überbacken", "price": 13.90, "isAvailable": true, "displayOrder": 50 },
+        { "number": "122", "name": "Hawaii-Schnitzel", "description": "Ananas und Schinken in Sahnesauce – mit Käse überbacken", "price": 13.90, "isAvailable": true, "displayOrder": 60 },
+        { "number": "123", "name": "Hollandaise-Schnitzel", "description": "Spargel und Schinken mit Sauce Hollandaise – mit Käse überbacken", "price": 13.90, "isAvailable": true, "displayOrder": 70 }
+      ]
+    },
+    "gerichte-topf": {
+      "title": "Gerichte im Topf",
+      "note": "Schweine-Schnitzel / Hähnchenbrustfilet, Champignons, Zwiebeln mit Käse überbacken, Salatbeilage und Pommes",
+      "displayOrder": 140,
+      "isActive": true,
+      "items": [
+        { "number": "124", "name": "Eutiner Topf", "description": "Paprika und Sahnesauce", "price": 13.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "125", "name": "Malanter Topf", "description": "Broccoli und Sahnesauce", "price": 13.90, "isAvailable": true, "displayOrder": 20 }
+      ]
+    },
+    "gyros": {
+      "title": "Gyros vom Spieß",
+      "note": "Mit 1x Krautsalat und Tzatziki",
+      "displayOrder": 150,
+      "isActive": true,
+      "items": [
+        { "number": "126", "name": "Gyros mit Brot", "description": "", "price": 10.50, "isAvailable": true, "displayOrder": 10 },
+        { "number": "127", "name": "Gyros mit Pommes", "description": "", "price": 11.50, "isAvailable": true, "displayOrder": 20 },
+        { "number": "128", "name": "Gyros mit Bratkartoffeln", "description": "", "price": 12.90, "isAvailable": true, "displayOrder": 30 }
+      ]
+    },
+    "grill": {
+      "title": "Grillgerichte",
+      "note": "Mit Salatbeilage und Pommes",
+      "displayOrder": 160,
+      "isActive": true,
+      "items": [
+        { "number": "102", "name": "Grillteller 2", "description": "Gyros, ein Schweineschnitzel, ein Hähnchenbrustfilet und Tzatziki", "price": 13.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "103", "name": "Grillteller 4", "description": "Zwei Hähnchenbrustfilets, ein Schweineschnitzel und Kräuterbutter", "price": 13.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "104", "name": "Grillteller 6", "description": "Ein Schweineschnitzel, sechs Chicken Wings, zwei Hähnchenbrustfilets und Kräuterbutter", "price": 15.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "105", "name": "Spare Ribs", "description": "BBQ-Sauce", "price": 13.90, "isAvailable": true, "displayOrder": 40 }
+      ]
+    },
+    "chicken": {
+      "title": "Chicken Snacks",
+      "note": "Mit Soße nach Wahl",
+      "displayOrder": 170,
+      "isActive": true,
+      "items": [
+        {
+          "number": "94",
+          "name": "10 Chicken Strips",
+          "description": "mit 1x Sauce und Pommes",
+          "price": 12.50,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        {
+          "number": "95",
+          "name": "15 Chicken Strips",
+          "description": "mit 2x Sauce und Pommes",
+          "price": 16.50,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        {
+          "number": "96",
+          "name": "10 Chicken Crossies",
+          "description": "mit 1x Sauce und Pommes",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 30
+        },
+        {
+          "number": "97",
+          "name": "15 Chicken Crossies",
+          "description": "mit 2x Sauce und Pommes",
+          "price": 11.90,
+          "isAvailable": true,
+          "displayOrder": 40
+        },
+        {
+          "number": "98",
+          "name": "20 Chicken Crossies",
+          "description": "mit 3x Sauce und Pommes",
+          "price": 13.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        {
+          "number": "99",
+          "name": "10 Chicken Wings",
+          "description": "Wahlweise mild oder scharf, mit 1x Sauce und Pommes",
+          "price": 10.90,
+          "isAvailable": true,
+          "displayOrder": 60
+        },
+        {
+          "number": "100",
+          "name": "15 Chicken Wings",
+          "description": "mit 2x Sauce und Pommes",
+          "price": 13.90,
+          "isAvailable": true,
+          "displayOrder": 70
+        },
+        {
+          "number": "101",
+          "name": "20 Chicken Wings",
+          "description": "mit 3x Sauce und Pommes",
+          "price": 15.90,
+          "isAvailable": true,
+          "displayOrder": 80
+        }
+      ]
+    },
+    "vegetarisch": {
+      "title": "Vegetarische Gerichte",
+      "displayOrder": 180,
+      "isActive": true,
+      "items": [
+        { "number": "106", "name": "Veggie Burger", "description": "Veggie Patty, Zwiebel, BBQ-Sauce, Gurken und Tomaten. Mit Pommes", "price": 11.50, "isAvailable": true, "displayOrder": 10 },
+        {
+          "number": "107",
+          "name": "Veggie Teigtasche",
+          "description": "Broccoli, Mais, Champignons, Kirschtomaten und Sauce Hollandaise",
+          "price": 9.50,
+          "isAvailable": true,
+          "displayOrder": 20
+        },
+        { "number": "108", "name": "Veggie Calzone", "description": "Spinat, Paprika, Mais, Champignons, Käse und Tomatensauce", "price": 10.90, "isAvailable": true, "displayOrder": 30 },
+        { "number": "109", "name": "Veggie Wrap", "description": "Eisbergsalat, Tomate, Ei, Paprika, Käse und Remoulade", "price": 6.90, "isAvailable": true, "displayOrder": 40 },
+        {
+          "number": "110",
+          "name": "Veggie Pasta",
+          "description": "Broccoli, Champignons, Paprika, Mais und Käse",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 50
+        },
+        { "number": "111", "name": "Veggie Gratin", "description": "Broccoli, Spinat, Champignons, Paprika, Mais, Sauce Hollandaise, Sahnesoße und Käse", "price": 10.90, "isAvailable": true, "displayOrder": 60 },
+        { "number": "112", "name": "Veggie Pizza", "description": "Broccoli, Spinat, Champignons, Paprika und Kirschtomaten", "price": 11.90, "isAvailable": true, "displayOrder": 70 },
+        {
+          "number": "113",
+          "name": "Veggie Croque",
+          "description": "Zwiebeln, Paprika, Mais, Champignons, Käse und Eisbergsalat und 1x Sauce nach Wahl",
+          "price": 9.90,
+          "isAvailable": true,
+          "displayOrder": 80
+        }
+      ]
+    },
+    "wraps": {
+      "title": "Wraps",
+      "note": "Bei allen Wraps: Salat, Remoulade und Käse",
+      "displayOrder": 190,
+      "isActive": true,
+      "items": [
+        { "number": "114", "name": "Chicken Nuggets Wrap", "description": "", "price": 6.90, "isAvailable": true, "displayOrder": 10 },
+        { "number": "115", "name": "Crossies Wrap", "description": "", "price": 6.90, "isAvailable": true, "displayOrder": 20 },
+        { "number": "116", "name": "Tonno Wrap", "description": "Thunfisch und Käse", "price": 6.90, "isAvailable": true, "displayOrder": 30 }
+      ]
+    },
+    "drinks": {
+      "title": "Getränke",
+      "displayOrder": 200,
+      "isActive": true,
+      "items": [
+        { "number": "134", "name": "Coca-Cola", "description": "1L", "price": 3.00, "isAvailable": true, "displayOrder": 10 },
+        { "number": "135", "name": "Mezzo Mix", "description": "1L", "price": 3.00, "isAvailable": true, "displayOrder": 20 },
+        { "number": "136", "name": "Fanta", "description": "1L", "price": 3.00, "isAvailable": true, "displayOrder": 30 },
+        { "number": "137", "name": "Sprite", "description": "1L", "price": 3.00, "isAvailable": true, "displayOrder": 40 },
+        { "number": "138", "name": "Uludag", "description": "1L", "price": 3.00, "isAvailable": true, "displayOrder": 50 },
+        { "number": "139", "name": "Red Bull", "description": "0,25L", "price": 3.00, "isAvailable": true, "displayOrder": 60 },
+        { "number": "140", "name": "Monster Energy", "description": "0,5L", "price": 3.50, "isAvailable": true, "displayOrder": 70 },
+        { "number": "141", "name": "Weißwein", "description": "0,75L", "price": 9.90, "isAvailable": true, "displayOrder": 80, "isAlcoholic": true },
+        { "number": "142", "name": "Rotwein", "description": "0,75L", "price": 9.90, "isAvailable": true, "displayOrder": 90, "isAlcoholic": true },
+        { "number": "143", "name": "Wodka", "description": "0,7L", "price": 17.90, "isAvailable": true, "displayOrder": 100, "isAlcoholic": true },
+        { "number": "144", "name": "Warsteiner", "description": "0,5L", "price": 3.00, "isAvailable": true, "displayOrder": 110, "isAlcoholic": true },
+        { "number": "145", "name": "Beck's", "description": "0,5L", "price": 3.00, "isAvailable": true, "displayOrder": 120, "isAlcoholic": true },
+        { "number": "146", "name": "Holsten", "description": "0,5L", "price": 3.00, "isAvailable": true, "displayOrder": 130, "isAlcoholic": true }
+      ]
+    },
+    "dessert": {
+      "title": "Nachtisch",
+      "displayOrder": 210,
+      "isActive": true,
+      "items": [
+        {
+          "number": "129",
+          "name": "Ben & Jerry's 100ml",
+          "description": "Fudge Brownie, Cookie Dough (Vanilla), Strawberry Cake (Erdbeere)",
+          "price": 3.50,
+          "isAvailable": true,
+          "displayOrder": 10
+        },
+        { "number": "130", "name": "Schoko-Donut", "description": "", "price": 1.20, "isAvailable": true, "displayOrder": 20 },
+        { "number": "131", "name": "Schoko-Muffin", "description": "", "price": 2.50, "isAvailable": true, "displayOrder": 30 },
+        { "number": "132", "name": "Coppa Tiramisu", "description": "", "price": 3.20, "isAvailable": true, "displayOrder": 40 },
+        { "number": "133", "name": "Oreo-Donut", "description": "", "price": 2.50, "isAvailable": true, "displayOrder": 50 }
+      ]
+    },
+    "angebote": {
+      "title": "Angebote",
+      "note": "Mittagstisch täglich nur von 11:00 bis 14:00 Uhr",
+      "displayOrder": 5,
+      "isActive": true,
+      "items": [
+        { "name": "ORO Angebot", "description": "2 Pizzen 26 cm nach Wahl + 1 Getränk 1L", "price": 23.00, "isAvailable": true, "displayOrder": 10 },
+        { "name": "Familien Angebot", "description": "2 Pizzen 26 cm + 1 Getränk 1L + Salat + 10 Chicken Crossies", "price": 37.00, "isAvailable": true, "displayOrder": 20 },
+        { "name": "Mittagstisch – Pizza 26 cm", "description": "Jede Pizza Ø 26 cm (11:00-14:00 Uhr)", "price": 8.90, "isAvailable": true, "displayOrder": 30 },
+        { "name": "Mittagstisch – Pizza 36 cm", "description": "Jede Pizza Ø 36 cm (11:00-14:00 Uhr)", "price": 14.90, "isAvailable": true, "displayOrder": 40 },
+        { "name": "Mittagstisch – Pasta", "description": "Jede Pasta (11:00-14:00 Uhr)", "price": 8.90, "isAvailable": true, "displayOrder": 50 },
+        { "name": "Mittagstisch – Salat", "description": "Jeder Salat (11:00-14:00 Uhr)", "price": 8.90, "isAvailable": true, "displayOrder": 60 }
+      ]
+    }
+  }
+}
