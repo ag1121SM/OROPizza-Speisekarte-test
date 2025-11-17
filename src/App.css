@@ -445,8 +445,13 @@ body {
 
   .header-content {
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.5rem;
     padding: 0 var(--spacing-sm);
+  }
+
+  .header-logo {
+    align-self: flex-start;
   }
 
   .header-links {
