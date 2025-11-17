@@ -1325,3 +1325,132 @@ a:focus-visible {
   outline: 3px solid var(--primary-orange);
   outline-offset: 2px;
 }
+
+/* ==================== */
+/* Allergen Display     */
+/* ==================== */
+
+.allergens {
+  color: var(--primary-orange);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.allergen-info {
+  width: 100%;
+  background: var(--cream);
+  padding: var(--spacing-lg) var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.allergen-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.allergen-title {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--dark-brown);
+  text-align: left;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  text-transform: none;
+}
+
+.allergen-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-orange), var(--primary-yellow));
+  border-radius: 2px;
+}
+
+.allergen-section {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  border-left: 3px solid var(--primary-orange);
+}
+
+.allergen-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-orange);
+  margin-bottom: var(--spacing-sm);
+  text-align: left;
+}
+
+.allergen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-xs);
+  row-gap: 0.25rem;
+}
+
+.allergen-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  padding: 0.3rem var(--spacing-xs);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.allergen-item:hover {
+  background: var(--light-bg);
+}
+
+.allergen-code-label {
+  background: linear-gradient(135deg, var(--primary-orange), var(--primary-yellow));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  min-width: 24px;
+  text-align: center;
+}
+
+.allergen-description {
+  color: var(--black);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  flex: 1;
+  opacity: 0.85;
+}
+
+/* Responsive adjustments for allergen section */
+@media (max-width: 768px) {
+  .allergen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .allergen-title {
+    font-size: 0.85rem;
+  }
+
+  .allergen-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .allergen-description {
+    font-size: 0.7rem;
+  }
+
+  .allergen-code-label {
+    font-size: 0.65rem;
+    min-width: 20px;
+  }
+}

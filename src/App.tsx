@@ -16,6 +16,7 @@ interface MenuItem {
   sizes?: Size[]
   isAvailable: boolean
   isAlcoholic?: boolean
+  allergens?: string[]
 }
 
 interface Category {
@@ -31,8 +32,14 @@ interface MenuData {
   [key: string]: Category
 }
 
+interface AllergenData {
+  letters: { [key: string]: string }
+  numbers: { [key: string]: string }
+}
+
 function App() {
   const [menuData, setMenuData] = useState<MenuData | null>(null)
+  const [allergenData, setAllergenData] = useState<AllergenData | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const phoneNumber = '04522 7895784'
@@ -42,6 +49,7 @@ function App() {
       .then(response => response.json())
       .then(data => {
         setMenuData(data.menuData)
+        setAllergenData(data.allergens)
         setLoading(false)
       })
       .catch(error => {
@@ -89,6 +97,24 @@ function App() {
       style: 'currency',
       currency: 'EUR'
     }).format(price)
+  }
+
+  const formatAllergens = (allergens?: string[]): JSX.Element | null => {
+    if (!allergens || allergens.length === 0) return null
+
+    // Remove duplicates while preserving order
+    const uniqueAllergens = [...new Set(allergens)]
+
+    return (
+      <sup className="allergens">
+        {uniqueAllergens.map((code, index) => (
+          <span key={index}>
+            {code}
+            {index < uniqueAllergens.length - 1 ? ',' : ''}
+          </span>
+        ))}
+      </sup>
+    )
   }
 
   const handleCall = (): void => {
@@ -168,6 +194,9 @@ function App() {
             <img src="/oro-logo.png" alt="ORO Pizza" className="header-logo-img" />
           </div>
           <nav className="header-links">
+            <button className="header-link" onClick={() => scrollToSection('allergen-info')}>
+              Allergene
+            </button>
             <button className="header-link" onClick={() => scrollToSection('delivery-info')}>
               Liefergebiete
             </button>
@@ -253,7 +282,9 @@ function App() {
                   <div className="item-header">
                     <div className="item-title-row">
                       {item.number && <span className="item-number">#{item.number}</span>}
-                      <h3 className="item-name">{item.name}</h3>
+                      <h3 className="item-name">
+                        {item.name} {formatAllergens(item.allergens)}
+                      </h3>
                     </div>
                     {item.isAlcoholic && (
                       <span className="alcohol-badge">18+</span>
@@ -288,6 +319,39 @@ function App() {
           </section>
         ))}
       </main>
+
+      {/* Allergen Information */}
+      {allergenData && (
+        <section id="allergen-info" className="allergen-info">
+          <div className="allergen-container">
+            <h2 className="allergen-title">Allergene & Zusatzstoffe</h2>
+
+            <div className="allergen-section">
+              <h3 className="allergen-subtitle">Allergene</h3>
+              <div className="allergen-grid">
+                {Object.entries(allergenData.letters).map(([code, description]) => (
+                  <div key={code} className="allergen-item">
+                    <span className="allergen-code-label">{code}</span>
+                    <span className="allergen-description">{description}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="allergen-section">
+              <h3 className="allergen-subtitle">Zusatzstoffe</h3>
+              <div className="allergen-grid">
+                {Object.entries(allergenData.numbers).map(([code, description]) => (
+                  <div key={code} className="allergen-item">
+                    <span className="allergen-code-label">{code}</span>
+                    <span className="allergen-description">{description}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Delivery Information */}
       <section id="delivery-info" className="delivery-info">
