@@ -1958,7 +1958,7 @@ a:focus-visible {
 
 .saved-items-container {
   position: fixed;
-  bottom: 7.5rem;
+  bottom: 10rem;
   right: 2rem;
   display: flex;
   flex-direction: column;
@@ -2282,11 +2282,14 @@ a:focus-visible {
 
 /* Responsive adjustments for saved items */
 @media (max-width: 768px) {
-  .saved-items-button {
-    bottom: 7rem;
+  .saved-items-container {
+    bottom: 9rem;
     right: 1.5rem;
-    width: 56px;
-    height: 56px;
+  }
+
+  .saved-items-button {
+    width: 56px !important;
+    height: 56px !important;
   }
 
   .saved-count {
@@ -2322,11 +2325,14 @@ a:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .saved-items-button {
-    bottom: 6rem;
+  .saved-items-container {
+    bottom: 8rem;
     right: 1rem;
-    width: 52px;
-    height: 52px;
+  }
+
+  .saved-items-button {
+    width: 52px !important;
+    height: 52px !important;
   }
 
   .save-button svg {
