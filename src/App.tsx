@@ -484,22 +484,12 @@ function App() {
       {/* Header Navigation */}
       <header className="header-nav">
         <div className="header-content">
-          {/* Mobile Menu Button */}
-          <button
-            className="mobile-menu-button"
-            onClick={() => setShowMobileMenu(!showMobileMenu)}
-            aria-label="Menü öffnen"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M3 12h18M3 6h18M3 18h18"/>
-            </svg>
-          </button>
-
+          {/* Logo - Left */}
           <div className="header-logo">
             <img src="/oro-logo.png" alt="ORO Pizza" className="header-logo-img" />
           </div>
 
-          {/* Mobile Action Buttons */}
+          {/* Mobile Actions - Right */}
           <div className="mobile-actions">
             <button className="mobile-action-btn" onClick={handleCall}>
               <div className="mobile-action-icon">
@@ -514,11 +504,22 @@ function App() {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                 </svg>
-                {savedItems.length > 0 && (
-                  <span className="mobile-action-badge">{savedItems.length}</span>
-                )}
+                <span className="mobile-action-badge">{savedItems.length}</span>
               </div>
               <span className="mobile-action-label">Merkzettel</span>
+            </button>
+            {/* Mobile Menu Button */}
+            <button
+              className="mobile-menu-button"
+              onClick={() => setShowMobileMenu(!showMobileMenu)}
+              aria-label="Menü öffnen"
+            >
+              <div className="mobile-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+              </div>
+              <span className="mobile-action-label">Menü</span>
             </button>
           </div>
 
@@ -544,42 +545,56 @@ function App() {
           <>
             <div className="mobile-menu-overlay" onClick={() => setShowMobileMenu(false)} />
             <nav className="mobile-menu">
-              <button
-                className="mobile-menu-link"
-                onClick={() => {
-                  scrollToSection('allergen-info')
-                  setShowMobileMenu(false)
-                }}
-              >
-                Allergene
-              </button>
-              <button
-                className="mobile-menu-link"
-                onClick={() => {
-                  scrollToSection('delivery-info')
-                  setShowMobileMenu(false)
-                }}
-              >
-                Liefergebiete
-              </button>
-              <button
-                className="mobile-menu-link"
-                onClick={() => {
-                  scrollToSection('pickup-bonus')
-                  setShowMobileMenu(false)
-                }}
-              >
-                Selbstabholer-Bonus
-              </button>
-              <button
-                className="mobile-menu-link"
-                onClick={() => {
-                  scrollToSection('contact')
-                  setShowMobileMenu(false)
-                }}
-              >
-                Kontakt & Öffnungszeiten
-              </button>
+              {/* Close Button */}
+              <div className="mobile-menu-header">
+                <h3 className="mobile-menu-title">Menü</h3>
+                <button
+                  className="mobile-menu-close"
+                  onClick={() => setShowMobileMenu(false)}
+                  aria-label="Menü schließen"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="mobile-menu-links">
+                <button
+                  className="mobile-menu-link"
+                  onClick={() => {
+                    scrollToSection('allergen-info')
+                    setShowMobileMenu(false)
+                  }}
+                >
+                  Allergene
+                </button>
+                <button
+                  className="mobile-menu-link"
+                  onClick={() => {
+                    scrollToSection('delivery-info')
+                    setShowMobileMenu(false)
+                  }}
+                >
+                  Liefergebiete
+                </button>
+                <button
+                  className="mobile-menu-link"
+                  onClick={() => {
+                    scrollToSection('pickup-bonus')
+                    setShowMobileMenu(false)
+                  }}
+                >
+                  Selbstabholer-Bonus
+                </button>
+                <button
+                  className="mobile-menu-link"
+                  onClick={() => {
+                    scrollToSection('contact')
+                    setShowMobileMenu(false)
+                  }}
+                >
+                  Kontakt & Öffnungszeiten
+                </button>
+              </div>
             </nav>
           </>
         )}
