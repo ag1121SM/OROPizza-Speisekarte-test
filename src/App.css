@@ -420,7 +420,9 @@ body {
 
 /* Mobile Menu Buttons - Hidden on Desktop */
 .mobile-menu-button,
-.mobile-phone-button {
+.mobile-phone-button,
+.mobile-cart-button,
+.mobile-actions {
   display: none;
 }
 
@@ -474,8 +476,7 @@ body {
   }
 
   /* Show mobile buttons */
-  .mobile-menu-button,
-  .mobile-phone-button {
+  .mobile-menu-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -489,19 +490,73 @@ body {
     transition: all 0.3s ease;
   }
 
-  .mobile-menu-button:active,
-  .mobile-phone-button:active {
+  .mobile-menu-button:active {
     transform: scale(0.95);
   }
 
-  .mobile-menu-button svg,
-  .mobile-phone-button svg {
+  .mobile-menu-button svg {
     width: 28px;
     height: 28px;
   }
 
+  /* Mobile Actions Container */
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mobile-phone-button,
+  .mobile-cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    color: var(--dark-brown);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .mobile-phone-button:active,
+  .mobile-cart-button:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-phone-button svg,
+  .mobile-cart-button svg {
+    width: 26px;
+    height: 26px;
+  }
+
   .mobile-phone-button {
     color: var(--primary-orange);
+  }
+
+  .mobile-cart-button {
+    color: var(--dark-brown);
+  }
+
+  /* Mobile Cart Count Badge */
+  .mobile-cart-count {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--accent-red);
+    color: var(--white);
+    border-radius: var(--radius-full);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 2px solid var(--white);
   }
 
   /* Mobile Menu Overlay */
@@ -2378,14 +2433,9 @@ a:focus-visible {
 
 /* Responsive adjustments for saved items */
 @media (max-width: 768px) {
+  /* Hide floating saved items button on mobile */
   .saved-items-container {
-    bottom: 7.5rem;
-    right: 1.5rem;
-  }
-
-  .saved-items-button {
-    width: 56px !important;
-    height: 56px !important;
+    display: none;
   }
 
   .saved-count {
@@ -2421,14 +2471,9 @@ a:focus-visible {
 }
 
 @media (max-width: 480px) {
+  /* Keep saved items hidden on small mobile too */
   .saved-items-container {
-    bottom: 6.5rem;
-    right: 1rem;
-  }
-
-  .saved-items-button {
-    width: 52px !important;
-    height: 52px !important;
+    display: none;
   }
 
   .save-button svg {
