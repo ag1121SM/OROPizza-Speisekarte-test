@@ -19,6 +19,14 @@ interface MenuItem {
   allergens?: string[]
 }
 
+interface SavedItem {
+  number?: string
+  name: string
+  size?: string
+  price: number
+  categoryKey: string
+}
+
 interface Category {
   title: string
   displayOrder: number
@@ -42,7 +50,69 @@ function App() {
   const [allergenData, setAllergenData] = useState<AllergenData | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const [savedItems, setSavedItems] = useState<SavedItem[]>([])
+  const [showSavedList, setShowSavedList] = useState(false)
+  const [showToast, setShowToast] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const [viewMode, setViewMode] = useState<'cards' | 'category'>('cards')
+  const [currentTime, setCurrentTime] = useState(new Date())
   const phoneNumber = '04522 7895784'
+
+  // Update current time every minute
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 60000) // Update every minute
+
+    return () => clearInterval(timer)
+  }, [])
+
+  // Handle browser back/forward navigation
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const hash = window.location.hash.slice(1) // Remove # from hash
+
+      if (hash && menuData && menuData[hash]) {
+        // Navigate to category
+        setSelectedCategory(hash)
+        setViewMode('category')
+      } else {
+        // Navigate to cards view
+        setSelectedCategory(null)
+        setViewMode('cards')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+
+    // Handle initial load with hash
+    const initialHash = window.location.hash.slice(1)
+    if (initialHash && menuData && menuData[initialHash]) {
+      setSelectedCategory(initialHash)
+      setViewMode('category')
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [menuData])
+
+  // Load saved items from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('savedMenuItems')
+    if (saved) {
+      try {
+        setSavedItems(JSON.parse(saved))
+      } catch (e) {
+        console.error('Error loading saved items:', e)
+      }
+    }
+  }, [])
+
+  // Save to localStorage whenever savedItems changes
+  useEffect(() => {
+    console.log('savedItems changed:', savedItems)
+    localStorage.setItem('savedMenuItems', JSON.stringify(savedItems))
+  }, [savedItems])
 
   useEffect(() => {
     fetch('/menu-data.json')
@@ -117,6 +187,43 @@ function App() {
     )
   }
 
+  const addToSaved = (item: MenuItem, categoryKey: string, selectedSize?: Size): void => {
+    const price = selectedSize ? selectedSize.price : (item.price || 0)
+    const savedItem: SavedItem = {
+      number: item.number,
+      name: item.name,
+      size: selectedSize?.name,
+      price: price,
+      categoryKey: categoryKey
+    }
+    setSavedItems(prev => {
+      console.log('Adding item to saved:', savedItem)
+      const newItems = [...prev, savedItem]
+      console.log('New saved items:', newItems)
+      return newItems
+    })
+
+    // Show toast notification
+    const message = selectedSize
+      ? `${item.name} (${selectedSize.name}) gemerkt!`
+      : `${item.name} gemerkt!`
+    setToastMessage(message)
+    setShowToast(true)
+    setTimeout(() => setShowToast(false), 2000)
+  }
+
+  const removeFromSaved = (index: number): void => {
+    setSavedItems(prev => prev.filter((_, i) => i !== index))
+  }
+
+  const clearSavedItems = (): void => {
+    setSavedItems([])
+  }
+
+  const getTotalPrice = (): number => {
+    return savedItems.reduce((sum, item) => sum + item.price, 0)
+  }
+
   const handleCall = (): void => {
     window.location.href = `tel:${phoneNumber.replace(/\s/g, '')}`
   }
@@ -168,6 +275,146 @@ function App() {
       const targetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset
       smoothScrollTo(targetPosition)
     }
+  }
+
+  const openCategory = (categoryKey: string): void => {
+    setSelectedCategory(categoryKey)
+    setViewMode('category')
+    // Update URL with category
+    window.history.pushState({ category: categoryKey }, '', `#${categoryKey}`)
+  }
+
+  const closeCategory = (): void => {
+    setSelectedCategory(null)
+    setViewMode('cards')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // Update URL to remove category
+    window.history.pushState({ category: null }, '', '#')
+  }
+
+  const isMittagstischAvailable = (): boolean => {
+    const hours = currentTime.getHours()
+    const minutes = currentTime.getMinutes()
+    const currentMinutes = hours * 60 + minutes
+    const startTime = 11 * 60 // 11:00
+    const endTime = 14 * 60 // 14:00
+
+    return currentMinutes >= startTime && currentMinutes < endTime
+  }
+
+  const isCategoryAvailable = (categoryKey: string): boolean => {
+    // Don't disable entire categories anymore - we check individual items instead
+    return true
+  }
+
+  const isItemAvailable = (itemName: string): boolean => {
+    // Check if item name contains "Mittagstisch"
+    if (itemName.toLowerCase().includes('mittagstisch')) {
+      return isMittagstischAvailable()
+    }
+    return true
+  }
+
+  const getCurrentTimeString = (): string => {
+    const hours = currentTime.getHours().toString().padStart(2, '0')
+    const minutes = currentTime.getMinutes().toString().padStart(2, '0')
+    return `${hours}:${minutes}`
+  }
+
+  const getCategoryImage = (categoryKey: string): string | null => {
+    const imageMap: { [key: string]: string } = {
+      'angebote': '/kategoriebilder/Angebote.jpg',
+      'oro': '/kategoriebilder/ORO-Klassiker.jpg',
+      'pizza': '/kategoriebilder/Beliebte-Pizzen.jpg',
+      'pizzabroetchen': '/kategoriebilder/PizzaBroetchen.png',
+      'burger': '/kategoriebilder/Burger.jpg',
+      'pasta': '/kategoriebilder/Pasta.jpg',
+      'teigtaschen': '/kategoriebilder/Teigtasche.jpg',
+      'gratin': '/kategoriebilder/Gratin.png',
+      'sauces': '/kategoriebilder/Saucen.jpg',
+      'calzone': '/kategoriebilder/Calzone.jpg',
+      'snacks': '/kategoriebilder/Snacks.jpg',
+      'croques': '/kategoriebilder/Croques.PNG',
+      'salate': '/kategoriebilder/Salate.PNG',
+      'schnitzel': '/kategoriebilder/Schnitzelgerichte.jpg',
+      'gerichte-topf': '/kategoriebilder/KategorieGerichteImTopf.jpg',
+      'gyros': '/kategoriebilder/GyrosVomSpieß.jpg',
+      'grill': '/kategoriebilder/Grillgerichte.jpg',
+      'chicken': '/kategoriebilder/ChickenWings.jpg',
+      'vegetarisch': '/kategoriebilder/KategorieVegetarischeGerichte.jpg',
+      'wraps': '/kategoriebilder/KategorieWrap.jpg',
+      'drinks': '/kategoriebilder/Getraenke.PNG',
+      'dessert': '/kategoriebilder/Nachtisch.jpg'
+    }
+    return imageMap[categoryKey] || null
+  }
+
+  // Scroll to category header when category view is opened
+  useEffect(() => {
+    if (viewMode === 'category' && selectedCategory) {
+      // Small delay to ensure DOM has updated
+      setTimeout(() => {
+        const element = document.getElementById(selectedCategory)
+        if (element) {
+          const yOffset = -150 // Offset for header and back button
+          const targetPosition = element.getBoundingClientRect().top + window.pageYOffset + yOffset
+          smoothScrollTo(targetPosition)
+        }
+      }, 100)
+    }
+  }, [viewMode, selectedCategory])
+
+  const getCategoryIcon = (categoryKey: string): JSX.Element => {
+    const iconMap: { [key: string]: JSX.Element } = {
+      'angebote': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+          <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+      ),
+      'pizza': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        </svg>
+      ),
+      'pasta': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+        </svg>
+      ),
+      'salate': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-1.48.41-2.86 1.12-4.06 1.19.93 2.77 1.52 4.88 1.52 1.4 0 2.64-.27 3.65-.72.35.61.55 1.31.55 2.06 0 .93-.31 1.79-.83 2.48 1.05.31 1.92.88 2.49 1.62C17.46 15.82 19 17.74 19 20c-1.66 0-3.26-.74-4.33-2H12c-4.41 0-8-3.59-8-8 0-1.48.41-2.86 1.12-4.06z"/>
+        </svg>
+      ),
+      'schnitzel': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5zm-11 0C4.57 13 3 14.57 3 16.5S4.57 20 6.5 20 10 18.43 10 16.5 8.43 13 6.5 13zm11 1.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-11 0c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/>
+        </svg>
+      ),
+      'getraenke': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M3 2l2.01 18.23C5.13 21.23 5.97 22 7 22h10c1.03 0 1.87-.77 1.99-1.77L21 2H3zm9 17c-1.66 0-3-1.34-3-3 0-2 3-5.4 3-5.4s3 3.4 3 5.4c0 1.66-1.34 3-3 3zm6.33-11H5.67l-.44-4h13.53l-.43 4z"/>
+        </svg>
+      ),
+      'desserts': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        </svg>
+      ),
+      'beilagen': (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+          <path d="M18 2c0 .55-.45 1-1 1h-2.5c-.55 0-1-.45-1-1h-3c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1H2v20h20V2h-4zm2 18H4V4h2v2h12V4h2v16z"/>
+        </svg>
+      )
+    }
+
+    // Default icon if category not found
+    return iconMap[categoryKey] || (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="category-icon">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+      </svg>
+    )
   }
 
   if (loading) {
@@ -243,114 +490,181 @@ function App() {
         </div>
       </header>
 
-      {/* Category Navigation */}
-      <nav className="category-nav">
-        <div className="category-nav-content">
-          <h3 className="category-nav-title">Kategorien</h3>
-          <div className="category-nav-list">
-            {sortedCategories.map(([categoryKey, category]) => (
-              <button
-                key={categoryKey}
-                data-category={categoryKey}
-                className={`category-nav-button ${activeCategory === categoryKey ? 'active' : ''}`}
-                onClick={() => scrollToCategory(categoryKey)}
-              >
-                {category.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      </nav>
+      {/* Category Cards View */}
+      {viewMode === 'cards' && (
+        <main className="category-cards-container">
+          <h2 className="cards-title">Unsere Speisekarte</h2>
+          <p className="cards-subtitle">Wählen Sie eine Kategorie aus</p>
+          <div className="category-cards-grid">
+            {sortedCategories.map(([categoryKey, category]) => {
+              const categoryImage = getCategoryImage(categoryKey)
 
-      {/* Menu Section */}
-      <main className="menu-container">
-        {sortedCategories.map(([categoryKey, category]) => (
-          <section key={categoryKey} className="menu-category" id={categoryKey}>
-            <div className="category-header">
-              <h2 className="category-title">{category.title}</h2>
-              {category.description && (
-                <p className="category-description">{category.description}</p>
-              )}
-              {category.note && (
-                <p className="category-note">{category.note}</p>
-              )}
-            </div>
-
-            <div className="menu-items">
-              {category.items.filter(item => item.isAvailable).map((item, index) => (
-                <article key={index} className="menu-item">
-                  <div className="item-header">
-                    <div className="item-title-row">
-                      {item.number && <span className="item-number">#{item.number}</span>}
-                      <h3 className="item-name">
-                        {item.name} {formatAllergens(item.allergens)}
-                      </h3>
+              return (
+                <div
+                  key={categoryKey}
+                  className="category-card"
+                  onClick={() => openCategory(categoryKey)}
+                  data-category={categoryKey}
+                >
+                  {categoryImage ? (
+                    <div className="category-card-image-wrapper">
+                      <img src={categoryImage} alt={category.title} className="category-card-image" />
+                      <div className="category-card-image-overlay"></div>
                     </div>
-                    {item.isAlcoholic && (
-                      <span className="alcohol-badge">18+</span>
-                    )}
-                  </div>
-
-                  {item.description && (
-                    <p className="item-description">{item.description}</p>
+                  ) : (
+                    <div className="category-card-icon-wrapper">
+                      {getCategoryIcon(categoryKey)}
+                    </div>
                   )}
-
-                  {item.note && (
-                    <p className="item-note">{item.note}</p>
-                  )}
-
-                  <div className="item-pricing">
-                    {item.sizes && item.sizes.length > 0 ? (
-                      <div className="sizes-list">
-                        {item.sizes.map((size, sizeIndex) => (
-                          <div key={sizeIndex} className="size-option">
-                            <span className="size-name">{size.name}</span>
-                            <span className="size-price">{formatPrice(size.price)}</span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      item.price && <span className="item-price">{formatPrice(item.price)}</span>
+                  <div className="category-card-content">
+                    <h3 className="category-card-title">{category.title}</h3>
+                    {category.description && (
+                      <p className="category-card-description">{category.description}</p>
                     )}
+                    <div className="category-card-footer">
+                      <span className="category-card-count">
+                        {category.items.filter(item => item.isAvailable).length} Artikel
+                      </span>
+                      <svg className="category-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                      </svg>
+                    </div>
                   </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
-      </main>
-
-      {/* Allergen Information */}
-      {allergenData && (
-        <section id="allergen-info" className="allergen-info">
-          <div className="allergen-container">
-            <h2 className="allergen-title">Allergene & Zusatzstoffe</h2>
-
-            <div className="allergen-section">
-              <h3 className="allergen-subtitle">Allergene</h3>
-              <div className="allergen-grid">
-                {Object.entries(allergenData.letters).map(([code, description]) => (
-                  <div key={code} className="allergen-item">
-                    <span className="allergen-code-label">{code}</span>
-                    <span className="allergen-description">{description}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="allergen-section">
-              <h3 className="allergen-subtitle">Zusatzstoffe</h3>
-              <div className="allergen-grid">
-                {Object.entries(allergenData.numbers).map(([code, description]) => (
-                  <div key={code} className="allergen-item">
-                    <span className="allergen-code-label">{code}</span>
-                    <span className="allergen-description">{description}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              )
+            })}
           </div>
-        </section>
+        </main>
+      )}
+
+      {/* Category Detail View */}
+      {viewMode === 'category' && selectedCategory && menuData && menuData[selectedCategory] && (
+        <>
+          {/* Back Button */}
+          <button className="back-to-cards-button" onClick={closeCategory}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Zurück zur Übersicht
+          </button>
+
+          {/* Category Navigation */}
+          <nav className="category-nav">
+            <div className="category-nav-content">
+              <h3 className="category-nav-title">Andere Kategorien</h3>
+              <div className="category-nav-list">
+                {sortedCategories.map(([categoryKey, category]) => {
+                  return (
+                    <button
+                      key={categoryKey}
+                      data-category={categoryKey}
+                      className={`category-nav-button ${selectedCategory === categoryKey ? 'active' : ''}`}
+                      onClick={() => openCategory(categoryKey)}
+                    >
+                      {category.title}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </nav>
+
+          <main className="menu-container">
+            <section className="menu-category" id={selectedCategory}>
+              <div className="category-header">
+                <h2 className="category-title">{menuData[selectedCategory].title}</h2>
+                {menuData[selectedCategory].description && (
+                  <p className="category-description">{menuData[selectedCategory].description}</p>
+                )}
+                {menuData[selectedCategory].note && (
+                  <p className="category-note">{menuData[selectedCategory].note}</p>
+                )}
+              </div>
+
+              <div className="menu-items">
+                {menuData[selectedCategory].items.filter(item => item.isAvailable).map((item, index) => {
+                  const itemAvailable = isItemAvailable(item.name)
+                  const isMittagstischItem = item.name.toLowerCase().includes('mittagstisch')
+
+                  return (
+                    <article key={index} className={`menu-item ${!itemAvailable ? 'menu-item-disabled' : ''}`}>
+                      <div className="item-header">
+                        <div className="item-title-row">
+                          {item.number && <span className="item-number">#{item.number}</span>}
+                          <h3 className="item-name">
+                            {item.name} {formatAllergens(item.allergens)}
+                          </h3>
+                        </div>
+                        {item.isAlcoholic && (
+                          <span className="alcohol-badge">18+</span>
+                        )}
+                      </div>
+
+                      {!itemAvailable && isMittagstischItem && (
+                        <div className="item-time-restriction">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                          <span>Nicht verfügbar (Jetzt: {getCurrentTimeString()} Uhr) • Verfügbar: 11:00-14:00 Uhr</span>
+                        </div>
+                      )}
+
+                      {item.description && (
+                        <p className="item-description">{item.description}</p>
+                      )}
+
+                      {item.note && (
+                        <p className="item-note">{item.note}</p>
+                      )}
+
+                    <div className="item-pricing">
+                      {item.sizes && item.sizes.length > 0 ? (
+                        <div className="sizes-list">
+                          {item.sizes.map((size, sizeIndex) => (
+                            <div key={sizeIndex} className="size-option">
+                              <span className="size-name">{size.name}</span>
+                              <div className="size-actions">
+                                <span className="size-price">{formatPrice(size.price)}</span>
+                                <button
+                                  className="save-button"
+                                  onClick={() => itemAvailable && addToSaved(item, selectedCategory, size)}
+                                  title={itemAvailable ? "Zum Merkzettel hinzufügen" : "Nicht verfügbar außerhalb der Öffnungszeiten"}
+                                  disabled={!itemAvailable}
+                                  style={{ opacity: itemAvailable ? 1 : 0.3, cursor: itemAvailable ? 'pointer' : 'not-allowed' }}
+                                >
+                                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="single-price-row">
+                          {item.price && <span className="item-price">{formatPrice(item.price)}</span>}
+                          <button
+                            className="save-button"
+                            onClick={() => itemAvailable && addToSaved(item, selectedCategory)}
+                            title={itemAvailable ? "Zum Merkzettel hinzufügen" : "Nicht verfügbar außerhalb der Öffnungszeiten"}
+                            disabled={!itemAvailable}
+                            style={{ opacity: itemAvailable ? 1 : 0.3, cursor: itemAvailable ? 'pointer' : 'not-allowed' }}
+                          >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </section>
+          </main>
+        </>
       )}
 
       {/* Delivery Information */}
@@ -476,11 +790,137 @@ function App() {
             </div>
           </div>
 
+          {/* Allergen Information - Compact Version */}
+          {allergenData && (
+            <div id="allergen-info" className="footer-allergens">
+              <div className="footer-allergens-section">
+                <h4 className="footer-allergens-title">Allergene:</h4>
+                <div className="footer-allergens-list">
+                  {Object.entries(allergenData.letters).map(([code, description]) => (
+                    <span key={code} className="footer-allergen-item">
+                      <strong>{code}</strong> = {description}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="footer-allergens-section">
+                <h4 className="footer-allergens-title">Zusatzstoffe:</h4>
+                <div className="footer-allergens-list">
+                  {Object.entries(allergenData.numbers).map(([code, description]) => (
+                    <span key={code} className="footer-allergen-item">
+                      <strong>{code}</strong> = {description}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="footer-bottom">
             <p className="footer-text">© 2024 ORO Pizza. Alle Rechte vorbehalten.</p>
           </div>
         </div>
       </footer>
+
+      {/* Saved Items Floating Button */}
+      <div className="saved-items-container">
+        <button
+          className="saved-items-button"
+          onClick={() => {
+            console.log('Merkzettel button clicked, items:', savedItems.length)
+            setShowSavedList(true)
+          }}
+          title="Merkzettel anzeigen"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span className="saved-count">{savedItems.length}</span>
+        </button>
+        <span className="saved-label">Merkzettel</span>
+      </div>
+
+      {/* Saved Items Modal */}
+      {showSavedList && (
+        <div className="modal-overlay" onClick={() => setShowSavedList(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Mein Merkzettel</h2>
+              <button className="modal-close" onClick={() => setShowSavedList(false)}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+
+            <div className="modal-body">
+              {savedItems.length === 0 ? (
+                <p className="empty-message">Keine Artikel im Merkzettel</p>
+              ) : (
+                <>
+                  <div className="saved-items-list">
+                    {savedItems.map((item, index) => (
+                      <div key={index} className="saved-item">
+                        <div className="saved-item-info">
+                          <div className="saved-item-name">
+                            {item.number && <span className="saved-item-number">#{item.number}</span>}
+                            <span>{item.name}</span>
+                          </div>
+                          {item.size && <div className="saved-item-size">{item.size}</div>}
+                          <div className="saved-item-price">{formatPrice(item.price)}</div>
+                        </div>
+                        <button
+                          className="remove-button"
+                          onClick={() => removeFromSaved(index)}
+                          title="Entfernen"
+                        >
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                          </svg>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="modal-footer">
+                    <div className="total-price">
+                      <span>Gesamt:</span>
+                      <span className="total-amount">{formatPrice(getTotalPrice())}</span>
+                    </div>
+                    <div className="modal-actions">
+                      <button className="clear-button" onClick={clearSavedItems}>
+                        Alle löschen
+                      </button>
+                      <button className="call-button-modal" onClick={() => {
+                        setShowSavedList(false)
+                        handleCall()
+                      }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Jetzt anrufen & bestellen
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div className="toast-notification">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          {toastMessage}
+        </div>
+      )}
     </div>
   )
 }
