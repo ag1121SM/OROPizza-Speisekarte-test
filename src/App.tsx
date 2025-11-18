@@ -58,6 +58,8 @@ function App() {
   const [viewMode, setViewMode] = useState<'cards' | 'category'>('cards')
   const [currentTime, setCurrentTime] = useState(new Date())
   const [showMobileMenu, setShowMobileMenu] = useState(false)
+  const [globalSearchTerm, setGlobalSearchTerm] = useState('')
+  const [categorySearchTerm, setCategorySearchTerm] = useState('')
   const phoneNumber = '04522 7895784'
 
   // Update current time every minute
@@ -278,9 +280,51 @@ function App() {
     }
   }
 
+  // Global search function - searches across all categories
+  const getGlobalSearchResults = () => {
+    if (!menuData || !globalSearchTerm.trim()) return []
+
+    const results: Array<{ categoryKey: string; categoryTitle: string; item: MenuItem }> = []
+    const searchLower = globalSearchTerm.toLowerCase().trim()
+
+    Object.entries(menuData).forEach(([categoryKey, category]) => {
+      category.items.forEach((item) => {
+        const matchesName = item.name.toLowerCase().includes(searchLower)
+        const matchesDescription = item.description?.toLowerCase().includes(searchLower)
+        const matchesNumber = item.number?.includes(searchLower)
+
+        if (matchesName || matchesDescription || matchesNumber) {
+          results.push({
+            categoryKey,
+            categoryTitle: category.title,
+            item
+          })
+        }
+      })
+    })
+
+    return results
+  }
+
+  // Category search function - filters items within selected category
+  const getFilteredCategoryItems = (items: MenuItem[]) => {
+    if (!categorySearchTerm.trim()) return items
+
+    const searchLower = categorySearchTerm.toLowerCase().trim()
+
+    return items.filter((item) => {
+      const matchesName = item.name.toLowerCase().includes(searchLower)
+      const matchesDescription = item.description?.toLowerCase().includes(searchLower)
+      const matchesNumber = item.number?.includes(searchLower)
+
+      return matchesName || matchesDescription || matchesNumber
+    })
+  }
+
   const openCategory = (categoryKey: string): void => {
     setSelectedCategory(categoryKey)
     setViewMode('category')
+    setCategorySearchTerm('') // Reset category search when opening
     // Update URL with category
     window.history.pushState({ category: categoryKey }, '', `#${categoryKey}`)
   }
@@ -288,6 +332,8 @@ function App() {
   const closeCategory = (): void => {
     setSelectedCategory(null)
     setViewMode('cards')
+    setCategorySearchTerm('') // Reset category search
+    setGlobalSearchTerm('') // Reset global search
     window.scrollTo({ top: 0, behavior: 'smooth' })
     // Update URL to remove category
     window.history.pushState({ category: null }, '', '#')
@@ -455,18 +501,24 @@ function App() {
 
           {/* Mobile Action Buttons */}
           <div className="mobile-actions">
-            <button className="mobile-phone-button" onClick={handleCall} aria-label="Anrufen">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
+            <button className="mobile-action-btn" onClick={handleCall}>
+              <div className="mobile-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <span className="mobile-action-label">Anrufen</span>
             </button>
-            <button className="mobile-cart-button" onClick={() => setShowSavedList(true)} aria-label="Merkzettel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-              </svg>
-              {savedItems.length > 0 && (
-                <span className="mobile-cart-count">{savedItems.length}</span>
-              )}
+            <button className="mobile-action-btn" onClick={() => setShowSavedList(true)}>
+              <div className="mobile-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+                {savedItems.length > 0 && (
+                  <span className="mobile-action-badge">{savedItems.length}</span>
+                )}
+              </div>
+              <span className="mobile-action-label">Merkzettel</span>
             </button>
           </div>
 
@@ -571,7 +623,83 @@ function App() {
         <main className="category-cards-container">
           <h2 className="cards-title">Unsere Speisekarte</h2>
           <p className="cards-subtitle">Wählen Sie eine Kategorie aus</p>
-          <div className="category-cards-grid">
+
+          {/* Global Search */}
+          <div className="global-search-container">
+            <div className="search-box">
+              <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input
+                type="text"
+                className="search-input"
+                placeholder="Durchsuchen Sie unsere gesamte Speisekarte..."
+                value={globalSearchTerm}
+                onChange={(e) => setGlobalSearchTerm(e.target.value)}
+              />
+              {globalSearchTerm && (
+                <button
+                  className="search-clear"
+                  onClick={() => setGlobalSearchTerm('')}
+                  aria-label="Suche löschen"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Global Search Results */}
+          {globalSearchTerm.trim() ? (
+            <div className="search-results">
+              <h3 className="search-results-title">
+                Suchergebnisse für "{globalSearchTerm}" ({getGlobalSearchResults().length})
+              </h3>
+              {getGlobalSearchResults().length > 0 ? (
+                <div className="search-results-grid">
+                  {getGlobalSearchResults().map((result, index) => (
+                    <div key={index} className="search-result-item">
+                      <div className="search-result-category">{result.categoryTitle}</div>
+                      <h4 className="search-result-name">
+                        {result.item.number && <span className="item-number">{result.item.number}. </span>}
+                        {result.item.name}
+                      </h4>
+                      {result.item.description && (
+                        <p className="search-result-description">{result.item.description}</p>
+                      )}
+                      <div className="search-result-footer">
+                        {result.item.price && (
+                          <span className="search-result-price">{result.item.price.toFixed(2)} €</span>
+                        )}
+                        {result.item.sizes && (
+                          <span className="search-result-sizes">ab {result.item.sizes[0].price.toFixed(2)} €</span>
+                        )}
+                        <button
+                          className="search-result-view"
+                          onClick={() => openCategory(result.categoryKey)}
+                        >
+                          Zur Kategorie →
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="search-no-results">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                  </svg>
+                  <p>Keine Ergebnisse gefunden für "{globalSearchTerm}"</p>
+                  <p className="search-no-results-hint">Versuchen Sie es mit anderen Suchbegriffen</p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="category-cards-grid">
             {sortedCategories.map(([categoryKey, category]) => {
               const categoryImage = getCategoryImage(categoryKey)
 
@@ -609,7 +737,8 @@ function App() {
                 </div>
               )
             })}
-          </div>
+            </div>
+          )}
         </main>
       )}
 
@@ -657,8 +786,37 @@ function App() {
                 )}
               </div>
 
+              {/* Category Search */}
+              <div className="category-search-container">
+                <div className="search-box">
+                  <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                  </svg>
+                  <input
+                    type="text"
+                    className="search-input"
+                    placeholder={`Durchsuchen Sie ${menuData[selectedCategory].title}...`}
+                    value={categorySearchTerm}
+                    onChange={(e) => setCategorySearchTerm(e.target.value)}
+                  />
+                  {categorySearchTerm && (
+                    <button
+                      className="search-clear"
+                      onClick={() => setCategorySearchTerm('')}
+                      aria-label="Suche löschen"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <div className="menu-items">
-                {menuData[selectedCategory].items.filter(item => item.isAvailable).map((item, index) => {
+                {getFilteredCategoryItems(menuData[selectedCategory].items.filter(item => item.isAvailable)).length > 0 ? (
+                  getFilteredCategoryItems(menuData[selectedCategory].items.filter(item => item.isAvailable)).map((item, index) => {
                   const itemAvailable = isItemAvailable(item.name)
                   const isMittagstischItem = item.name.toLowerCase().includes('mittagstisch')
 
@@ -736,7 +894,17 @@ function App() {
                     </div>
                     </article>
                   )
-                })}
+                })
+                ) : (
+                  <div className="search-no-results">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="11" cy="11" r="8"/>
+                      <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <p>Keine Ergebnisse gefunden für "{categorySearchTerm}"</p>
+                    <p className="search-no-results-hint">Versuchen Sie es mit anderen Suchbegriffen</p>
+                  </div>
+                )}
               </div>
             </section>
           </main>
